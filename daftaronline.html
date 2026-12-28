@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pendaftaran Online Fachri Fisioterapi</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--em:#047857;--tua:#064e3b;--or:#f97316;--bg:#eef6f2}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:#10231c;min-height:100vh}
+header{display:flex;align-items:center;gap:12px;padding:10px 16px;background:#fff;border-bottom:1px solid #d5e8df;height:60px}
+header b{flex:1;color:var(--tua)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0;border-radius:8px;padding:10px 16px;background:var(--em);color:#fff;font-weight:600}
+button:disabled{opacity:.6}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.or{background:var(--or);color:#231003}
+.merah{background:#b91c1c}
+#burger{background:none;color:var(--tua);font-size:24px;padding:4px 8px}
+nav{position:fixed;top:0;bottom:0;left:0;width:260px;background:var(--tua);padding:20px;transform:translateX(-100%);visibility:hidden;transition:.25s;z-index:5}
+nav.buka{transform:none;visibility:visible}
+nav button{display:block;width:100%;text-align:left;background:none;margin-bottom:6px}
+nav button:hover{background:var(--em)}
+[hidden]{display:none!important}
+.kartu{max-width:520px;margin:28px auto;background:var(--em);color:#fff;border-radius:18px;padding:28px}
+h1{text-align:center;font-size:1.45rem;line-height:1.35;font-weight:800;margin-bottom:22px}
+label{display:block;font-weight:600;font-size:.92rem;margin-bottom:14px}
+label input,label select,label textarea{display:block;width:100%;margin-top:5px;padding:11px;border:1px solid #cbd5d1;border-radius:8px;background:#fff;color:#10231c;font-weight:400;min-height:46px}
+.lebar{width:100%;margin-top:8px}
+#infoMap{font-size:.85rem;margin:6px 0 10px;overflow-wrap:anywhere}
+.panel{max-width:1200px;margin:24px auto;padding:0 14px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.gulir{overflow-x:auto;background:#fff;border-radius:12px;border:1px solid #d5e8df}
+table{width:100%;border-collapse:collapse;min-width:900px;font-size:.88rem}
+th,td{padding:10px;border-bottom:1px solid #e3efe9;text-align:left;vertical-align:top}
+th{background:var(--tua);color:#fff}
+td button{padding:6px 10px;margin:0 4px 4px 0}
+.pilih{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.kal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;max-width:520px;margin-top:10px;text-align:center}
+.kal button{background:#fff;color:#10231c;border:1px solid #cbe0d7;padding:12px 0}
+.kal button.libur{background:var(--or);border-color:var(--or)}
+dialog{margin:auto;border:0;border-radius:14px;padding:24px;width:min(92vw,360px)}
+dialog::backdrop{background:#0318128c}
+.logo{display:block;width:110px;height:110px;margin:0 auto 14px;padding:6px;background:#fff;border-radius:50%;object-fit:contain}
+#pesan{text-align:center}
+#pesan p{margin-bottom:18px;line-height:1.5}
+@media(max-width:1024px){
+ #vForm{margin:0;max-width:none;border-radius:0;min-height:calc(100vh - 60px);padding:24px max(20px,8vw)}
+}
+</style>
+</head>
+<body>
+<header>
+  <button id="burger" aria-label="Menu">☰</button>
+  <b>Fachri Fisioterapi</b>
+  <button class="or" onclick="buka('data')">PENDAFTAR</button>
+</header>
+<nav id="menu">
+  <button onclick="formBaru()">Form pendaftaran</button>
+  <button onclick="buka('data')">Data pendaftar</button>
+  <button onclick="buka('libur')">Setting tanggal libur</button>
+  <button onclick="keluar()">Keluar (logout)</button>
+</nav>
+
+<main>
+<section id="vForm" class="kartu">
+  <img class="logo" alt="Logo Fachri Fisioterapi" src="data:image/jpeg;base64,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">
+  <h1>PENDAFTARAN ONLINE<br>FACHRI FISIOTERAPI</h1>
+  <form id="f">
+    <label>Nama Pasien<input name="nama" required></label>
+    <label>Alamat<textarea name="alamat" rows="2" required></textarea></label>
+    <label>No WhatsApp<input name="wa" type="tel" inputmode="numeric" required></label>
+    <label>Tanggal Layanan yang diinginkan<input name="tanggal" type="date" required></label>
+    <label>Jenis Layanan<select name="jenis"><option>Ke Klinik</option><option>Home Visit</option></select></label>
+    <div id="boxMap" hidden>
+      <button type="button" class="or" id="bMap">KIRIM MAP</button>
+      <p id="infoMap"></p>
+    </div>
+    <button class="or lebar" id="bKirim">KIRIM</button>
+  </form>
+</section>
+
+<section id="vData" class="panel" hidden>
+  <div class="bar"><h2>Data pendaftar</h2>
+    <span><button onclick="formBaru()">+ Tambah</button> <button onclick="muat()">Muat ulang</button></span></div>
+  <div class="gulir"><table>
+    <thead><tr><th>No</th><th>Hari/Tanggal</th><th>Nama Pasien</th><th>Alamat</th><th>No WhatsApp</th><th>Tanggal Layanan</th><th>Jenis Layanan</th><th>URL Google MAP</th><th>AKSI</th></tr></thead>
+    <tbody id="isi"></tbody>
+  </table></div>
+</section>
+
+<section id="vLibur" class="panel" hidden>
+  <h2>Setting tanggal libur</h2>
+  <p>Pilih lewat menu, atau klik tanggal pada kalender. Warna orange berarti libur.</p><br>
+  <div class="pilih">
+    <label>Tahun<select id="th"></select></label>
+    <label>Bulan<select id="bl"></select></label>
+    <label>Hari<select id="hr"></select></label>
+    <label>Tanggal<select id="tg"></select></label>
+  </div>
+  <button id="bLibur">Tandai / batalkan libur</button>
+  <div class="kal" id="kal"></div>
+</section>
+</main>
+
+<dialog id="login">
+  <form id="fl">
+    <label>Username<input name="user" autocomplete="username" required></label>
+    <label>Password<input name="pass" type="password" autocomplete="current-password" required></label>
+    <button class="lebar">Masuk</button>
+    <button type="button" class="lebar merah" onclick="login.close()">Batal</button>
+  </form>
+</dialog>
+<dialog id="pesan"><p id="teks"></p><button onclick="pesan.close()">Tutup</button></dialog>
+
+<script>
+// ============================================================
+// >>> TEMPEL URL HASIL DEPLOY Code.gs DI BAWAH INI <<<
+// Contoh: https://script.google.com/macros/s/AKfycb.../exec
+const URL_GAS = 'https://script.google.com/macros/s/AKfycbzdQFckKp0IERE8c8X60JBmMXpM6MEqktndoNVhzuTUnIzgxV9IsQ-n3UjMB4SM3rrH1w/exec';
+// ============================================================
+
+const PESAN_LIBUR = 'Ma’af untuk tanggal itu klinik FACHRI FISIOTERAPI sedang libur. Mohon ganti dengan tanggal pelayanan yang lain. Terima kasih.';
+const HARI = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+const BULAN = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const $ = id => document.getElementById(id);
+const f = $('f');
+let libur = [], akun = null, rows = [], editId = '', map = '', tujuan = '';
+
+const info = t => { $('teks').textContent = t; if (!$('pesan').open) $('pesan').showModal(); };
+const dua = n => String(n).padStart(2, '0');
+const iso = (y, m, d) => y + '-' + dua(m + 1) + '-' + dua(d);
+const tgl = s => s.split('-').reverse().join('-');
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+
+async function api(body) {
+  if (!URL_GAS.startsWith('https://')) throw new Error('URL deploy belum dipasang di kode HTML.');
+  const r = await fetch(URL_GAS, body ? { method: 'POST', body: JSON.stringify(body) } : {});
+  const j = await r.json();
+  if (!j.ok) throw new Error(j.pesan);
+  return j;
+}
+const admin = (action, x) => api({ action, ...akun, ...x });
+
+function tampil(v) {
+  $('vForm').hidden = v !== 'form';
+  $('vData').hidden = v !== 'data';
+  $('vLibur').hidden = v !== 'libur';
+  $('menu').classList.remove('buka');
+}
+function buka(v) {
+  $('menu').classList.remove('buka');
+  if (!akun) { tujuan = v; $('login').showModal(); return; }
+  tampil(v);
+  if (v === 'data') muat(); else kalender();
+}
+function keluar() { akun = null; rows = []; $('isi').innerHTML = ''; formBaru(); }
+$('burger').onclick = () => $('menu').classList.toggle('buka');
+document.querySelector('main').onclick = () => $('menu').classList.remove('buka');
+
+$('fl').onsubmit = async e => {
+  e.preventDefault();
+  const a = Object.fromEntries(new FormData(e.target));
+  try {
+    await api({ action: 'list', ...a });
+    akun = a; e.target.reset(); $('login').close(); buka(tujuan);
+  } catch (x) { $('login').close(); info(x.message); }
+};
+
+/* ---------- Form ---------- */
+function formBaru(r) {
+  f.reset(); editId = ''; map = '';
+  if (r) {
+    editId = r[0]; map = r[7];
+    ['nama','alamat','wa','tanggal','jenis'].forEach((n, i) => f[n].value = r[i + 2]);
+  }
+  f.tanggal.min = r ? '' : iso(n.getFullYear(), n.getMonth(), n.getDate());
+  $('bKirim').textContent = r ? 'SIMPAN PERUBAHAN' : 'KIRIM';
+  cekJenis(); tampil('form');
+}
+function cekJenis() {
+  $('boxMap').hidden = f.jenis.value !== 'Home Visit';
+  $('infoMap').textContent = map ? 'Lokasi tersimpan: ' + map : 'Tekan tombol saat Anda berada di alamat kunjungan.';
+}
+f.jenis.onchange = cekJenis;
+const n = new Date();
+f.tanggal.min = iso(n.getFullYear(), n.getMonth(), n.getDate());
+f.tanggal.onchange = () => {
+  if (libur.includes(f.tanggal.value)) { f.tanggal.value = ''; info(PESAN_LIBUR); }
+};
+f.wa.onblur = () => {
+  let w = f.wa.value.replace(/\D/g, '').replace(/^62/, '');
+  if (w && w[0] !== '0') w = '0' + w;
+  f.wa.value = w;
+};
+$('bMap').onclick = () => {
+  if (!navigator.geolocation) return info('Perangkat ini tidak mendukung lokasi.');
+  $('infoMap').textContent = 'Mengambil lokasi...';
+  navigator.geolocation.getCurrentPosition(p => {
+    map = 'https://www.google.com/maps?q=' + p.coords.latitude + ',' + p.coords.longitude;
+    cekJenis();
+  }, () => { cekJenis(); info('Lokasi gagal diambil. Aktifkan GPS dan izinkan akses lokasi.'); },
+  { enableHighAccuracy: true, timeout: 15000 });
+};
+f.onsubmit = async e => {
+  e.preventDefault();
+  f.wa.onblur();
+  if (f.jenis.value === 'Home Visit' && !map) return info('Silakan klik KIRIM MAP terlebih dahulu.');
+  const data = { ...Object.fromEntries(new FormData(f)), map };
+  $('bKirim').disabled = true;
+  try {
+    if (editId) { await admin('ubah', { id: editId, data }); buka('data'); info('Data berhasil diperbarui'); }
+    else {
+      await api({ action: 'daftar', data });
+      formBaru();
+      info('Pendaftaran Anda Sukses dan Sudah Terkirim');
+    }
+  } catch (x) { info(x.message); }
+  $('bKirim').disabled = false;
+};
+
+/* ---------- Data pendaftar ---------- */
+async function muat() {
+  $('isi').innerHTML = '<tr><td colspan="9">Memuat data...</td></tr>';
+  try {
+    rows = (await admin('list')).rows;
+    $('isi').innerHTML = rows.map((r, i) => '<tr><td>' + (i + 1) + '</td>' +
+      [r[1], r[2], r[3], r[4], tgl(r[5]), r[6]].map(v => '<td>' + esc(v) + '</td>').join('') +
+      '<td>' + (r[7] ? '<a href="' + esc(r[7]) + '" target="_blank" rel="noopener">Buka peta</a>' : '') + '</td>' +
+      '<td><button onclick="formBaru(rows[' + i + '])">Edit</button><button class="merah" onclick="hapus(' + i + ')">Hapus</button></td></tr>'
+    ).join('') || '<tr><td colspan="9">Belum ada pendaftar.</td></tr>';
+  } catch (x) { $('isi').innerHTML = ''; info(x.message); }
+}
+async function hapus(i) {
+  if (!confirm('Hapus data ' + rows[i][2] + '?')) return;
+  try { await admin('hapus', { id: rows[i][0] }); muat(); } catch (x) { info(x.message); }
+}
+
+/* ---------- Tanggal libur ---------- */
+const opsi = (el, list) => $(el).innerHTML = list.map(([v, t]) => '<option value="' + v + '">' + t + '</option>').join('');
+opsi('th', [0, 1, 2, 3].map(i => [n.getFullYear() + i, n.getFullYear() + i]));
+opsi('bl', BULAN.map((b, i) => [i, b]));
+opsi('hr', [['', 'Semua hari'], ...HARI.map((h, i) => [i, h])]);
+$('bl').value = n.getMonth();
+
+function kalender() {
+  const y = +$('th').value, m = +$('bl').value, h = $('hr').value, lama = $('tg').value;
+  const awal = new Date(y, m, 1).getDay(), akhir = new Date(y, m + 1, 0).getDate();
+  const hariCocok = [];
+  let html = HARI.map(x => '<b>' + x.slice(0, 3) + '</b>').join('') + '<span></span>'.repeat(awal);
+  for (let d = 1; d <= akhir; d++) {
+    const k = iso(y, m, d);
+    if (h === '' || new Date(y, m, d).getDay() === +h) hariCocok.push([k, d]);
+    html += '<button class="' + (libur.includes(k) ? 'libur' : '') + '" onclick="ubahLibur(\'' + k + '\')">' + d + '</button>';
+  }
+  $('kal').innerHTML = html;
+  opsi('tg', hariCocok);
+  if (hariCocok.some(x => x[0] === lama)) $('tg').value = lama;
+}
+['th','bl','hr'].forEach(i => $(i).onchange = kalender);
+async function ubahLibur(tanggal) {
+  try { libur = (await admin('libur', { tanggal })).libur; kalender(); }
+  catch (x) { info(x.message); }
+}
+$('bLibur').onclick = () => ubahLibur($('tg').value);
+
+api().then(j => libur = j.libur).catch(x => info(x.message));
+</script>
+</body>
+</html>
